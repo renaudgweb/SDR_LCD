@@ -1,0 +1,13 @@
+[Unit]
+Description=Affichage GPS (TFT ILI9341 et OLED SH1106)
+StartLimitIntervalSec=0
+
+[Service]
+User=rengweb
+WorkingDirectory=/home/rengweb/Documents/LCD/GPS_LCD
+ExecStart=/usr/bin/python3 -u main.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
