@@ -5,7 +5,7 @@ Conflicts=gps-display.service
 
 [Service]
 User=rengweb
-WorkingDirectory=/home/rengweb/Documents/LCD/OLED/luma.examples/examples
+WorkingDirectory=/home/rengweb/Documents/SDR_LCD/OLED/luma.examples/examples
 ExecStart=/usr/bin/python3 sys_histogram.py -i spi -d sh1106
 # SIGINT plutôt que SIGTERM : luma efface l'écran à l'arrêt
 KillSignal=SIGINT

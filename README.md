@@ -21,12 +21,12 @@ et une clé RTL-SDR. Développé et testé sur un Raspberry Pi 3 sous Debian 13 
 
 ## Installation
 
-Les services supposent l'utilisateur `rengweb` et le dossier `~/Documents/LCD`. Sinon, adapter `User` et les chemins
+Les services supposent l'utilisateur `rengweb` et le dossier `~/Documents/SDR_LCD`. Sinon, adapter `User` et les chemins
 `/home/rengweb/…` dans les fichiers `.service` et dans `PILOTE_TFT/pilote.patch`.
 
 ```bash
-git clone https://github.com/renaudgweb/SDR_LCD.git ~/Documents/LCD
-cd ~/Documents/LCD
+git clone https://github.com/renaudgweb/SDR_LCD.git ~/Documents/SDR_LCD
+cd ~/Documents/SDR_LCD
 cp RADAR_LCD/config.exemple.ini RADAR_LCD/config.ini
 
 # pilote du TFT, avec le correctif pour les systèmes 64 bits

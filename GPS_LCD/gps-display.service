@@ -4,7 +4,7 @@ StartLimitIntervalSec=0
 
 [Service]
 User=rengweb
-WorkingDirectory=/home/rengweb/Documents/LCD/GPS_LCD
+WorkingDirectory=/home/rengweb/Documents/SDR_LCD/GPS_LCD
 ExecStart=/usr/bin/python3 -u main.py
 Restart=always
 RestartSec=5

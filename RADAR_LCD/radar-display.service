@@ -7,7 +7,7 @@ StartLimitIntervalSec=0
 
 [Service]
 User=rengweb
-WorkingDirectory=/home/rengweb/Documents/LCD/RADAR_LCD
+WorkingDirectory=/home/rengweb/Documents/SDR_LCD/RADAR_LCD
 ExecStart=/usr/bin/python3 -u radar.py
 Restart=always
 RestartSec=5

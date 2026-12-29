@@ -7,7 +7,7 @@ StartLimitIntervalSec=0
 
 [Service]
 User=rengweb
-WorkingDirectory=/home/rengweb/Documents/LCD/CAPTEURS_LCD
+WorkingDirectory=/home/rengweb/Documents/SDR_LCD/CAPTEURS_LCD
 ExecStart=/usr/bin/python3 -u capteurs.py
 Restart=always
 RestartSec=5

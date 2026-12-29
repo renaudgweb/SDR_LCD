@@ -10,7 +10,7 @@ sans cette pause, les impulsions sont trop courtes pour l'écran (déjà fait pa
 
 ## Installation
 
-Dans `~/Documents/LCD/GPS_LCD` (sinon, adapter `User` et `WorkingDirectory` dans `gps-display.service`) :
+Dans `~/Documents/SDR_LCD/GPS_LCD` (sinon, adapter `User` et `WorkingDirectory` dans `gps-display.service`) :
 
 ```bash
 make

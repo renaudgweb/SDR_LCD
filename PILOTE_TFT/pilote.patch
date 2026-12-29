@@ -235,7 +235,7 @@ index 9556a3f..6d25753 100755
 +_echo "DrawUTF8String,G24,${xs},${ys},IP_WIFI,${color}"
  #_echo "UnsetFontUnderLine"
 -IpAddr=`ifconfig wlan0 | grep "inet " | awk {'print $2'}`
-+IpAddr=`cat /home/rengweb/Documents/LCD/ip.txt`
++IpAddr=`cat /home/rengweb/Documents/SDR_LCD/ip.txt`
  xs=$((xs+20))
  _echo "SetFontUnderLine,${color}"
 -if [ -n "$IpAddr" ]; then
@@ -402,7 +402,7 @@ index 9556a3f..6166f7c
  #_echo "UnsetFontUnderLine"
 -IpAddr=`ifconfig wlan0 | grep "inet " | awk {'print $2'}`
 +#IpAddr=`ip -f inet -o addr show wlan0 | cut -d\  -f 7 | cut -d/ -f 1`
-+IpAddr=`cat /home/rengweb/Documents/LCD/ip.txt`
++IpAddr=`cat /home/rengweb/Documents/SDR_LCD/ip.txt`
  xs=$((xs+20))
  _echo "SetFontUnderLine,${color}"
  if [ -n "$IpAddr" ]; then
