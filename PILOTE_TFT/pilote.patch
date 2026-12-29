@@ -1,0 +1,439 @@
+diff --git a/Makefile b/Makefile
+index 89161b9..ef10e60 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,3 +1,4 @@
++CFLAGS += -fcommon
+ DRIVER_LIB = driver.a
+ DRIVER_DIR = driver
+ DRIVER_SRCS = $(wildcard $(DRIVER_DIR)/*.c)
+@@ -35,98 +36,98 @@ $(PNG_LIB) : $(PNG_OBJS) $(PNG_SRCS)
+ 
+ 
+ ILI9225 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ ILI9320 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ ILI9325 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ ILI9327 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ ILI9341 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
+-	cc -o jpegtest jpegtest.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o pngtest pngtest.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
++	cc -fcommon -o jpegtest jpegtest.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o pngtest pngtest.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+ 
+ ILI9342 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ ILI9481 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ ILI9486 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ ILI9488 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ ILI9488-INVERT : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -DILI9488 -DINVERT
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -DILI9488 -DINVERT
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -DILI9488 -DINVERT
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -DILI9488 -DINVERT
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ SPFD5408 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ R61505U : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ R61509V : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ S6D1121 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ ST7775 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ ST7781 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ ST7783 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ ST7793 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+ 
+ ST7796 : $(SRCS)
+-	cc -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
+-	cc -o rgb2color rgb2color.c
++	cc -fcommon -o demo demo.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o draw draw.c fontx.c tft_lib.c $(LIBS) -lwiringPi -lm -lpthread -D$@
++	cc -fcommon -o rgb2color rgb2color.c
+diff --git a/bing_wallpaper.sh b/bing_wallpaper.sh
+index 94d65d3..0a2e521 100755
+--- a/bing_wallpaper.sh
++++ b/bing_wallpaper.sh
+@@ -18,7 +18,7 @@ function _echo () {
+ 
+ # download image from https://blog.atwork.at/post/Use-the-Daily-Bing-picture-in-Teams-calls
+ ImageFile="images/dailyImage.jpeg"
+-python bing_wallpaper.py ${ImageFile}
++python3 bing_wallpaper.py ${ImageFile}
+ 
+ DrawFile="./draw.txt"
+ if [ -f ${DrawFile} ]; then
+diff --git a/me.sh b/bot.sh
+similarity index 55%
+copy from me.sh
+copy to bot.sh
+index 9556a3f..6d25753 100755
+--- a/me.sh
++++ b/bot.sh
+@@ -20,17 +20,17 @@ fi
+ screen_width=`./draw width`
+ screen_height=`./draw height`
+ driver_name=`./draw driver`
+-echo -n "Your TFT is "
+-echo -n ${driver_name}
+-echo -n " "
+-echo -n ${screen_width}
+-echo -n "x"
+-echo ${screen_height}
++# echo -n "Your TFT is "
++# echo -n ${driver_name}
++# echo -n " "
++# echo -n ${screen_width}
++# echo -n "x"
++# echo ${screen_height}
+ 
+ #Calculate Y position
+ xorg=10
+ ycenter=$((screen_height/2))
+-yorg=$((ycenter-130))
++yorg=$((ycenter-160))
+ #echo $ycenter
+ #echo $yorg
+ if [ $yorg -lt 0 ]; then
+@@ -44,13 +44,14 @@ _echo "SetFontDirection,3"
+ #White(0xffffff)
+ color=`./rgb2color 0xffffff`
+ y1=$yorg
+-y2=$((y1+235))
++y2=$((y1+280))
+ x1=$xorg
+ x2=$((x1+30))
+ _echo "DrawRoundRect,${x1},${y1},${x2},${y2},10,${color}"
++host=`hostname`
+ xs=$((xorg+30))
+ ys=$((yorg+10))
+-_echo "DrawUTF8String,G24,${xs},${ys},System Information,${color}"
++_echo "DrawUTF8String,G24,${xs},${ys},${host},${color}"
+ 
+ #Cyan(0x00ffff)
+ color=`./rgb2color 0x00ffff`
+@@ -62,33 +63,29 @@ xs=$((xs+30))
+ ys=$((yorg+30))
+ _echo "DrawFillRect,${x1},${y1},${x2},${y2},${color}"
+ #_echo "SetFontUnderLine,${color}"
+-_echo "DrawUTF8String,G24,${xs},${ys},wlan0 IP Address,${color}"
++_echo "DrawUTF8String,G24,${xs},${ys},IP_WIFI,${color}"
+ #_echo "UnsetFontUnderLine"
+-IpAddr=`ifconfig wlan0 | grep "inet " | awk {'print $2'}`
++IpAddr=`cat /home/rengweb/Documents/LCD/ip.txt`
+ xs=$((xs+20))
+ _echo "SetFontUnderLine,${color}"
+-if [ -n "$IpAddr" ]; then
+-  _echo "DrawUTF8String,G24,${xs},${ys},${IpAddr},${color}"
+-else
+-  _echo "DrawUTF8String,G24,${xs},${ys},<NONE>,${color}"
+-fi
++ if [ -n "$IpAddr" ]; then
++   _echo "DrawUTF8String,G24,${xs},${ys},${IpAddr},${color}"
++ else
++   _echo "DrawUTF8String,G24,${xs},${ys},<NONE>,${color}"
++ fi
+ _echo "UnsetFontUnderLine"
+ 
+-#Magenta(0xff0090)
+-color=`./rgb2color 0xff0090`
++#Lime Green(0x00ff00)
++color=`./rgb2color 0x00ff00`
+ x1=$((x1+50))
+ x2=$((x1+10))
+ xs=$((xs+30))
+ _echo "DrawFillRect,${x1},${y1},${x2},${y2},${color}"
+-_echo "DrawUTF8String,G24,${xs},${ys},eth0 IP Address,${color}"
+-IpAddr=`ifconfig eth0 | grep "inet " | awk {'print $2'}`
++_echo "DrawUTF8String,G24,${xs},${ys},CPU Temp. Celsius,${color}"
++temp=`vcgencmd measure_temp | cut -d= -f2`
+ xs=$((xs+20))
+ _echo "SetFontUnderLine,${color}"
+-if [ -n "$IpAddr" ]; then
+-  _echo "DrawUTF8String,G24,${xs},${ys},${IpAddr},${color}"
+-else
+-  _echo "DrawUTF8String,G24,${xs},${ys},<NONE>,${color}"
+-fi
++_echo "DrawUTF8String,G24,${xs},${ys},${temp},${color}"
+ _echo "UnsetFontUnderLine"
+ 
+ #Orange(0xff5c00)
+@@ -97,39 +94,24 @@ x1=$((x1+50))
+ x2=$((x1+10))
+ xs=$((xs+30))
+ _echo "DrawFillRect,${x1},${y1},${x2},${y2},${color}"
+-_echo "DrawUTF8String,G24,${xs},${ys},kernel release,${color}"
+-Release=`uname -r`
+-xs=$((xs+20))
+-_echo "SetFontUnderLine,${color}"
+-_echo "DrawUTF8String,G24,${xs},${ys},${Release},${color}"
+-_echo "UnsetFontUnderLine"
+-
+-#Lime Green(0x00ff00)
+-color=`./rgb2color 0x00ff00`
+-x1=$((x1+50))
+-x2=$((x1+10))
+-xs=$((xs+30))
+-_echo "DrawFillRect,${x1},${y1},${x2},${y2},${color}"
+-_echo "DrawUTF8String,G24,${xs},${ys},CPU Temp.,${color}"
+-temp=`vcgencmd measure_temp | cut -d= -f2`
++_echo "DrawUTF8String,G24,${xs},${ys},PID Cat Monitor,${color}"
++monitor=$(pgrep -f "monitor.py" | tr "\n" " "); monitor=${monitor:-<NONE>}
+ xs=$((xs+20))
+ _echo "SetFontUnderLine,${color}"
+-_echo "DrawUTF8String,G24,${xs},${ys},${temp},${color}"
++_echo "DrawUTF8String,G24,${xs},${ys},${monitor},${color}"
+ _echo "UnsetFontUnderLine"
+ 
+-if [ $screen_width -gt 240 ]; then
+-#Blue(0x0000ff)
+-color=`./rgb2color 0x0000ff`
++#Red(0xff0000)
++color=`./rgb2color 0xff0000`
+ x1=$((x1+50))
+ x2=$((x1+10))
+ xs=$((xs+30))
+ _echo "DrawFillRect,${x1},${y1},${x2},${y2},${color}"
+-_echo "DrawUTF8String,G24,${xs},${ys},DISK Usage,${color}"
+-temp=`df | grep root | awk {'print $5'}`
++_echo "DrawUTF8String,G24,${xs},${ys},PID Cat TelegramBot,${color}"
++bot=$(pgrep -f "bot.py" | tr "\n" " "); bot=${bot:-<NONE>}
+ xs=$((xs+20))
+ _echo "SetFontUnderLine,${color}"
+-_echo "DrawUTF8String,G24,${xs},${ys},${temp},${color}"
++_echo "DrawUTF8String,G24,${xs},${ys},${bot},${color}"
+ _echo "UnsetFontUnderLine"
+-fi
+ 
+ ./draw $DrawFile > /dev/null
+diff --git a/bing_wallpaper.sh b/image.sh
+similarity index 61%
+copy from bing_wallpaper.sh
+copy to image.sh
+index 94d65d3..b97d36a 100755
+--- a/bing_wallpaper.sh
++++ b/image.sh
+@@ -4,6 +4,11 @@
+ # sudo apt install imagemagick
+ #
+ 
++# EXAMPLES
++# sudo ./image.sh qrcode.png
++# sudo ./image.sh qrcode1.png
++# sudo ./image.sh file.jpg
++
+ #set -x
+ 
+ #for debug
+@@ -16,9 +21,7 @@ function _echo () {
+   echo $1 >> $DrawFile
+ }
+ 
+-# download image from https://blog.atwork.at/post/Use-the-Daily-Bing-picture-in-Teams-calls
+-ImageFile="images/dailyImage.jpeg"
+-python bing_wallpaper.py ${ImageFile}
++ImageFile="$1"
+ 
+ DrawFile="./draw.txt"
+ if [ -f ${DrawFile} ]; then
+@@ -29,20 +32,20 @@ fi
+ screen_width=`./draw width`
+ screen_height=`./draw height`
+ driver_name=`./draw driver`
+-echo -n "Your TFT is "
+-echo -n ${driver_name}
+-echo -n " "
+-echo -n ${screen_width}
+-echo -n "x"
+-echo ${screen_height}
++# echo -n "Your TFT is "
++# echo -n ${driver_name}
++# echo -n " "
++# echo -n ${screen_width}
++# echo -n "x"
++# echo ${screen_height}
+ 
+ #resize image using convert
+ finalImageFile="images/dailyImage2.jpeg"
+ cp ${ImageFile} ${finalImageFile}
+ install=`which convert | grep -c convert`
+ if [ $install = 1 ]; then
+-convert -resize ${screen_width}x${screen_height} ${ImageFile} ${finalImageFile}
+-echo "convert -resize ${screen_width}x${screen_height} ${ImageFile} ${finalImageFile}"
++convert -rotate "+270" -resize ${screen_width}x${screen_height} ${ImageFile} ${finalImageFile}
++#echo "convert -resize ${screen_width}x${screen_height} ${ImageFile} ${finalImageFile}"
+ else
+ echo "imagemagick not install. sudo apt install imagemagick"
+ fi
+@@ -50,5 +53,6 @@ fi
+ #Black(0x000000)
+ _echo "FillScrren,0x0000"
+ _echo "JPEG,${finalImageFile}"
++_echo "DIRECTION=90"
+ 
+ ./draw $DrawFile > /dev/null
+diff --git a/me.sh b/me_ip.sh
+old mode 100755
+new mode 100644
+similarity index 94%
+copy from me.sh
+copy to me_ip.sh
+index 9556a3f..6166f7c
+--- a/me.sh
++++ b/me_ip.sh
+@@ -64,7 +64,8 @@ _echo "DrawFillRect,${x1},${y1},${x2},${y2},${color}"
+ #_echo "SetFontUnderLine,${color}"
+ _echo "DrawUTF8String,G24,${xs},${ys},wlan0 IP Address,${color}"
+ #_echo "UnsetFontUnderLine"
+-IpAddr=`ifconfig wlan0 | grep "inet " | awk {'print $2'}`
++#IpAddr=`ip -f inet -o addr show wlan0 | cut -d\  -f 7 | cut -d/ -f 1`
++IpAddr=`cat /home/rengweb/Documents/LCD/ip.txt`
+ xs=$((xs+20))
+ _echo "SetFontUnderLine,${color}"
+ if [ -n "$IpAddr" ]; then
+@@ -81,7 +82,7 @@ x2=$((x1+10))
+ xs=$((xs+30))
+ _echo "DrawFillRect,${x1},${y1},${x2},${y2},${color}"
+ _echo "DrawUTF8String,G24,${xs},${ys},eth0 IP Address,${color}"
+-IpAddr=`ifconfig eth0 | grep "inet " | awk {'print $2'}`
++IpAddr=`ip -f inet -o addr show eth0 | cut -d\  -f 7 | cut -d/ -f 1`
+ xs=$((xs+20))
+ _echo "SetFontUnderLine,${color}"
+ if [ -n "$IpAddr" ]; then
+diff --git a/tft_lib.c b/tft_lib.c
+index a46cea3..0cf6278 100644
+--- a/tft_lib.c
++++ b/tft_lib.c
+@@ -24,7 +24,7 @@ void lcdWriteByte(TFT_t *dev, uint8_t data) {
+   digitalWrite(dev->pins.d7, (data & 128) >> 7);  
+ 
+   digitalWrite(dev->pins.wr, LOW);
+-  //delayMicroseconds(10);
++  delayMicroseconds(1); // ponytail: 64-bit GPIO too fast for ILI9325 WR pulse
+   digitalWrite(dev->pins.wr, HIGH);
+ }
+ 
+@@ -47,7 +47,7 @@ void lcdWriteWord(TFT_t *dev, uint16_t data) {
+   digitalWrite(dev->pins.d15, (data & 32768) >> 15);
+ 
+   digitalWrite(dev->pins.wr, LOW);
+-  //delayMicroseconds(10);
++  delayMicroseconds(1); // ponytail: 64-bit GPIO too fast for ILI9325 WR pulse
+   digitalWrite(dev->pins.wr, HIGH);
+ }
+ 

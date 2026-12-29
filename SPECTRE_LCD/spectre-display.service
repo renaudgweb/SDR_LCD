@@ -1,0 +1,16 @@
+[Unit]
+Description=Spectre radio (TFT ILI9341 et OLED SH1106)
+# Un seul programme à la fois peut dessiner sur les écrans ; After : l'autre a fini avant que celui-ci commence
+Conflicts=lcd-display.service oled-display.service gps-display.service radar-display.service
+After=lcd-display.service oled-display.service gps-display.service radar-display.service
+StartLimitIntervalSec=0
+
+[Service]
+User=rengweb
+WorkingDirectory=/home/rengweb/Documents/LCD/SPECTRE_LCD
+ExecStart=/usr/bin/python3 -u spectre.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

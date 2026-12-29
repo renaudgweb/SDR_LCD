@@ -1,0 +1,16 @@
+[Unit]
+Description=Capteurs sans fil 433 MHz (TFT ILI9341 et OLED SH1106)
+# Un seul programme à la fois peut dessiner sur les écrans ; After : l'autre a fini avant que celui-ci commence
+Conflicts=lcd-display.service oled-display.service gps-display.service radar-display.service spectre-display.service messages-display.service
+After=lcd-display.service oled-display.service gps-display.service radar-display.service spectre-display.service messages-display.service
+StartLimitIntervalSec=0
+
+[Service]
+User=rengweb
+WorkingDirectory=/home/rengweb/Documents/LCD/CAPTEURS_LCD
+ExecStart=/usr/bin/python3 -u capteurs.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

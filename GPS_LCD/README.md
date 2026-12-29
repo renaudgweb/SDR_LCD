@@ -6,7 +6,7 @@ Clé u-blox 8 → `gps.py` (lecture, pertes de signal) → `ui.py` (dessin) → 
 `tft.c` réutilise, sans le modifier, le pilote [Raspberry-ili9325](https://github.com/nopnop2002/Raspberry-ili9325),
 à cloner à côté de ce dossier. Autres dépendances : pyserial, Pillow, luma.oled et wiringPi.
 Sur un système 64 bits, activer dans son `tft_lib.c` les deux `delayMicroseconds` commentés, avec la valeur 1 :
-sans cette pause, les impulsions sont trop courtes pour l'écran.
+sans cette pause, les impulsions sont trop courtes pour l'écran (déjà fait par [pilote.patch](../PILOTE_TFT/pilote.patch)).
 
 ## Installation
 
@@ -32,7 +32,7 @@ sudo systemctl enable --now gps-display
 Réglages en tête de `gps.py` : `MIN_SPEED` (vitesse affichée 0 en dessous), `STALE` (délai avant « signal perdu »).
 
 Un seul programme à la fois peut lire la clé ou dessiner sur les écrans. Démarrer `gps-display` arrête les affichages
-habituels (services `lcd-display` et `oled-display`, hors de ce dépôt), et inversement. Pour que le choix tienne aussi
+habituels (services `lcd-display` et `oled-display`), et inversement. Pour que le choix tienne aussi
 au redémarrage du Pi :
 
 ```bash
@@ -45,4 +45,4 @@ sudo systemctl disable --now gps-display && sudo systemctl enable --now lcd-disp
 
 ## Licence
 
-[MIT](LICENSE). Le pilote Raspberry-ili9325 n'est pas inclus et n'est pas couvert par cette licence.
+[MIT](../LICENSE). Le pilote Raspberry-ili9325 n'est pas inclus et n'est pas couvert par cette licence.

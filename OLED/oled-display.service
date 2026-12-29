@@ -1,0 +1,16 @@
+[Unit]
+Description=Écran OLED SH1106 : histogramme système
+# Un seul programme à la fois peut dessiner sur les écrans
+Conflicts=gps-display.service
+
+[Service]
+User=rengweb
+WorkingDirectory=/home/rengweb/Documents/LCD/OLED/luma.examples/examples
+ExecStart=/usr/bin/python3 sys_histogram.py -i spi -d sh1106
+# SIGINT plutôt que SIGTERM : luma efface l'écran à l'arrêt
+KillSignal=SIGINT
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
