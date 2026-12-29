@@ -6,14 +6,7 @@ Conflicts=gps-display.service
 [Service]
 User=rengweb
 WorkingDirectory=/home/rengweb/Documents/SDR_LCD/Raspberry-ili9325
-ExecStart=/bin/bash -c '\
-  ./image.sh /home/rengweb/Images/SigIntLogo.png; sleep 15; \
-  ./image.sh /home/rengweb/Images/splash.png; sleep 30; \
-  ./image.sh /home/rengweb/Images/calypso-92363_1280.jpg; \
-  while sleep 300; do \
-    ip -f inet -o addr show wlan0 | cut -d" " -f7 | cut -d/ -f1 > /home/rengweb/Documents/SDR_LCD/ip.txt; \
-    ./bot.sh; \
-  done'
+ExecStart=/bin/bash ../PILOTE_TFT/etat.sh
 Restart=always
 RestartSec=5
 

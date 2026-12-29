@@ -182,7 +182,7 @@ diff --git a/me.sh b/bot.sh
 similarity index 55%
 copy from me.sh
 copy to bot.sh
-index 9556a3f..6d25753 100755
+index 9556a3f..76b8d7a 100755
 --- a/me.sh
 +++ b/bot.sh
 @@ -20,17 +20,17 @@ fi
@@ -235,7 +235,7 @@ index 9556a3f..6d25753 100755
 +_echo "DrawUTF8String,G24,${xs},${ys},IP_WIFI,${color}"
  #_echo "UnsetFontUnderLine"
 -IpAddr=`ifconfig wlan0 | grep "inet " | awk {'print $2'}`
-+IpAddr=`cat /home/rengweb/Documents/SDR_LCD/ip.txt`
++IpAddr=`cat ../ip.txt`
  xs=$((xs+20))
  _echo "SetFontUnderLine,${color}"
 -if [ -n "$IpAddr" ]; then
@@ -388,12 +388,10 @@ index 94d65d3..b97d36a 100755
  
  ./draw $DrawFile > /dev/null
 diff --git a/me.sh b/me_ip.sh
-old mode 100755
-new mode 100644
 similarity index 94%
 copy from me.sh
 copy to me_ip.sh
-index 9556a3f..6166f7c
+index 9556a3f..d20ffe0 100755
 --- a/me.sh
 +++ b/me_ip.sh
 @@ -64,7 +64,8 @@ _echo "DrawFillRect,${x1},${y1},${x2},${y2},${color}"
@@ -402,7 +400,7 @@ index 9556a3f..6166f7c
  #_echo "UnsetFontUnderLine"
 -IpAddr=`ifconfig wlan0 | grep "inet " | awk {'print $2'}`
 +#IpAddr=`ip -f inet -o addr show wlan0 | cut -d\  -f 7 | cut -d/ -f 1`
-+IpAddr=`cat /home/rengweb/Documents/SDR_LCD/ip.txt`
++IpAddr=`cat ../ip.txt`
  xs=$((xs+20))
  _echo "SetFontUnderLine,${color}"
  if [ -n "$IpAddr" ]; then

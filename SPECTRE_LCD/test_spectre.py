@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Vérifie calculs, config et cas limites avec des signaux synthétiques, sans matériel, et dessine maquette.png."""
+"""Vérifie calculs, config et cas limites avec des signaux synthétiques, sans matériel. « python3 test_spectre.py maquette » redessine aussi maquette.png."""
+import sys
+
 import numpy as np
 from PIL import Image
 
@@ -64,12 +66,13 @@ try:
 finally:
     conf.unlink()
 real = spectre.configparser.ConfigParser()
-real.read(spectre.HERE / "config.ini", encoding="utf-8")
+real.read(spectre.HERE / "config.exemple.ini", encoding="utf-8")
 assert all(parse_band(v) for v in real["bandes"].values()) and real["spectre"]["bande"] in real["bandes"]
 
 sheet = Image.new("RGB", (5 * 340 + 20, 410), "#2A2F36")
 for i, (big, small) in enumerate(shots):
     sheet.paste(big, (20 + i * 340, 20))
     sheet.paste(small.convert("RGB").resize((256, 128), 0), (52 + i * 340, 270))
-sheet.save(spectre.HERE / "maquette.png")
+if "maquette" in sys.argv:  # sinon les aperçus suivis par git changeraient à chaque test
+    sheet.save(spectre.HERE / "maquette.png")
 print("test_spectre : OK")

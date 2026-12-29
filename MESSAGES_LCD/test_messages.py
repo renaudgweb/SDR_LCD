@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Vérifie lecture des messages, config, décodeurs et cas limites sans matériel, et dessine maquette.png."""
+"""Vérifie lecture des messages, config, décodeurs et cas limites sans matériel. « python3 test_messages.py maquette » redessine aussi maquette.png."""
 import random
+import sys
 import time
 
 from PIL import Image
@@ -91,7 +92,7 @@ try:
         assert listen["aprs"] == [145.825] and listen.get("acars", [131.525])[0] == 131.525  # plage trop large : valeurs par défaut
 finally:
     conf.unlink()
-listen, *_ = messages.load()
+listen, *_ = messages.load(messages.HERE / "config.exemple.ini")
 assert listen == {"acars": [131.525, 131.725, 131.825, 131.850], "aprs": [144.8]}
 assert messages.commands("acars", listen["acars"], 40.0, 0)[0][-4:] == ["131.525", "131.725", "131.825", "131.850"]
 assert messages.commands("aprs", listen["aprs"], 40.0, 0)[0][:3] == ["rtl_fm", "-f", "144800000"]
@@ -113,5 +114,6 @@ sheet = Image.new("RGB", (4 * 340 + 20, 410), "#2A2F36")
 for i, s in enumerate(shots):
     sheet.paste(messages.tft(s), (20 + i * 340, 20))
     sheet.paste(messages.oled(s).convert("RGB").resize((256, 128), 0), (52 + i * 340, 270))
-sheet.save(messages.HERE / "maquette.png")
+if "maquette" in sys.argv:  # sinon les aperçus suivis par git changeraient à chaque test
+    sheet.save(messages.HERE / "maquette.png")
 print("test_messages : OK")

@@ -4,11 +4,11 @@ __pycache__/
 test-config.tmp
 test-cache.tmp/
 
-# propres à chaque installation : adresse du Pi, position du radar
+# propres à chaque Pi : réglages, position, adresse
+config.ini
+position.txt
 ip.txt
-RADAR_LCD/config.ini
-RADAR_LCD/position.txt
 
-# projets tiers, à cloner à part (voir README.md)
+# projets tiers, téléchargés par installer.sh
 Raspberry-ili9325/
 OLED/luma.examples/

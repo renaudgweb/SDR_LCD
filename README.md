@@ -21,39 +21,42 @@ et une clé RTL-SDR. Développé et testé sur un Raspberry Pi 3 sous Debian 13 
 
 ## Installation
 
-Les services supposent l'utilisateur `rengweb` et le dossier `~/Documents/SDR_LCD`. Sinon, adapter `User` et les chemins
-`/home/rengweb/…` dans les fichiers `.service` et dans `PILOTE_TFT/pilote.patch`.
+Sur un Raspberry Pi avec Raspberry Pi OS (Debian 13, 64 bits), quels que soient l'utilisateur et le dossier :
 
 ```bash
+sudo apt install -y git
 git clone https://github.com/renaudgweb/SDR_LCD.git ~/Documents/SDR_LCD
-cd ~/Documents/SDR_LCD
-cp RADAR_LCD/config.exemple.ini RADAR_LCD/config.ini
-
-# pilote du TFT, avec le correctif pour les systèmes 64 bits
-git clone https://github.com/nopnop2002/Raspberry-ili9325.git
-git -C Raspberry-ili9325 checkout 90ebb6e
-git -C Raspberry-ili9325 apply ../PILOTE_TFT/pilote.patch
-make -C Raspberry-ili9325 ILI9341
-make -C GPS_LCD
-
-sudo install -m 644 */*-display.service /etc/systemd/system/
-sudo systemctl daemon-reload
+~/Documents/SDR_LCD/installer.sh
+sudo reboot
 ```
 
-Le brochage du TFT se règle dans `Raspberry-ili9325/pin.conf`.
+[installer.sh](installer.sh) installe les paquets, wiringPi, les décodeurs radio, le pilote du TFT et les services, active le
+SPI et réserve la clé RTL-SDR. Au démarrage, le Pi affiche son
+état sur le TFT (`lcd-display`) et l'histogramme système sur l'OLED (`oled-display`).
 
-**Dépendances** : wiringPi, les polices Liberation et DejaVu, et en Python : Pillow, luma.oled, numpy (spectre) et
-pyserial (GPS). Chaque affichage radio a besoin de son décodeur, installé dans le `PATH` :
+À compléter à la main, car rien de personnel n'est dans le dépôt :
 
-| Affichage | Décodeur |
-|---|---|
-| Radar | [dump1090](https://github.com/MalcolmRobb/dump1090) |
-| Spectre | [librtlsdr](https://github.com/steve-m/librtlsdr) |
-| Messages | [acarsdec](https://github.com/TLeconte/acarsdec), [multimon-ng](https://github.com/EliasOenal/multimon-ng) et `rtl_fm` (librtlsdr) |
-| Capteurs | [rtl_433](https://github.com/merbanan/rtl_433) |
+- la position du radar, dans `RADAR_LCD/config.ini`, si aucune clé GPS n'est branchée ;
+- les images de démarrage, facultatives, dans `~/Images` (noms dans [etat.sh](PILOTE_TFT/etat.sh)).
 
-`lcd-display` affiche des images à fournir (chemins dans le service) et utilise ImageMagick. `oled-display` utilise
-[luma.examples](https://github.com/rm-hull/luma.examples), à cloner dans `OLED/`.
+Le brochage du TFT se règle dans `Raspberry-ili9325/pin.conf`. Il occupe les GPIO de l'I2C et du 1-Wire, qui doivent
+rester désactivés. L'OLED est sur le SPI 0, avec le brochage par défaut de luma.oled.
+
+Décodeurs utilisés : [librtlsdr](https://github.com/steve-m/librtlsdr) (spectre et `rtl_fm`),
+[multimon-ng](https://github.com/EliasOenal/multimon-ng) (APRS) et [rtl_433](https://github.com/merbanan/rtl_433) (capteurs)
+viennent de Debian ; [dump1090](https://github.com/MalcolmRobb/dump1090) (radar) et
+[acarsdec](https://github.com/TLeconte/acarsdec) (ACARS) sont compilés.
+
+## Modifier depuis un autre ordinateur
+
+Modifier, commiter et envoyer depuis l'ordinateur, puis sur le Pi :
+
+```bash
+cd ~/Documents/SDR_LCD && git pull && ./installer.sh
+```
+
+L'installation garde ce qui est déjà en place et relance l'affichage en cours. Les réglages (`config.ini`) sont propres à
+chaque Pi : git ne les suit pas, et `config.exemple.ini` sert de modèle.
 
 ## Utilisation
 
@@ -61,12 +64,15 @@ Un seul programme à la fois peut dessiner sur les écrans et utiliser la clé S
 
 ```bash
 sudo systemctl start radar-display           # afficher maintenant
-sudo systemctl enable radar-display          # afficher aussi au démarrage du Pi (un seul affichage à la fois)
 journalctl -u radar-display -f               # journal
+
+# choisir le radar au démarrage du Pi, à la place des deux affichages habituels
+sudo systemctl disable lcd-display oled-display && sudo systemctl enable radar-display
 ```
 
 Les réglages sont dans le `config.ini` de chaque dossier. Après une modification, `sudo systemctl restart` suivi du
 service. Chaque dossier a son test sans matériel, par exemple `cd RADAR_LCD && python3 test_radar.py`.
+Avec `maquette` en plus, il redessine l'aperçu ci-dessus.
 
 ## Limites
 

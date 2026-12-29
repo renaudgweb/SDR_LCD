@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Vérifie calculs et cas limites sans matériel, et dessine maquette.png."""
+"""Vérifie calculs et cas limites sans matériel. « python3 test_radar.py maquette » redessine aussi maquette.png."""
 import json
 import math
 import shutil
+import sys
 from types import SimpleNamespace
 
 from PIL import Image, ImageColor
@@ -127,5 +128,6 @@ sheet = Image.new("RGB", (4 * 340 + 20, 410), "#2A2F36")
 for i, (big, small) in enumerate(shots):
     sheet.paste(big, (20 + i * 340, 20))
     sheet.paste(small.convert("RGB").resize((256, 128), 0), (52 + i * 340, 270))
-sheet.save(radar.HERE / "maquette.png")
+if "maquette" in sys.argv:  # sinon les aperçus suivis par git changeraient à chaque test
+    sheet.save(radar.HERE / "maquette.png")
 print("test_radar : OK")

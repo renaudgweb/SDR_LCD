@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Vérifie lecture des capteurs, config et cas limites sans matériel, et dessine maquette.png."""
+"""Vérifie lecture des capteurs, config et cas limites sans matériel. « python3 test_capteurs.py maquette » redessine aussi maquette.png."""
 import json
+import sys
 import time
 
 from PIL import Image
@@ -49,7 +50,7 @@ try:
         assert capteurs.load(conf) == want, (text, capteurs.load(conf))
 finally:
     conf.unlink()
-assert capteurs.load()[:4] == (433.92, 40, 0, False)
+assert capteurs.load(capteurs.HERE / "config.exemple.ini")[:4] == (433.92, 40, 0, False)
 assert capteurs.command(433.92, 40.0, 0)[:5] == ["rtl_433", "-f", "433920000", "-g", "40"]
 
 full = Sensors(433.92, {"165": "Salon", "60": "Dehors"})
@@ -67,5 +68,6 @@ sheet = Image.new("RGB", (4 * 340 + 20, 410), "#2A2F36")
 for i, (x, page) in enumerate(((full, 0), (two, 1), (empty, 0), (off, 0))):
     sheet.paste(capteurs.tft(x, page, now), (20 + i * 340, 20))
     sheet.paste(capteurs.oled(x).convert("RGB").resize((256, 128), 0), (52 + i * 340, 270))
-sheet.save(capteurs.HERE / "maquette.png")
+if "maquette" in sys.argv:  # sinon les aperçus suivis par git changeraient à chaque test
+    sheet.save(capteurs.HERE / "maquette.png")
 print("test_capteurs : OK")
