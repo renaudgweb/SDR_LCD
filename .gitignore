@@ -1,3 +1,14 @@
 __pycache__/
-tft.so
+*.so
 .lgd-nfy*
+test-config.tmp
+test-cache.tmp/
+
+# propres à chaque installation : adresse du Pi, position du radar
+ip.txt
+RADAR_LCD/config.ini
+RADAR_LCD/position.txt
+
+# projets tiers, à cloner à part (voir README.md)
+Raspberry-ili9325/
+OLED/luma.examples/
