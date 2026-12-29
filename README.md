@@ -31,8 +31,17 @@ sudo systemctl enable --now gps-display
 
 Réglages en tête de `gps.py` : `MIN_SPEED` (vitesse affichée 0 en dessous), `STALE` (délai avant « signal perdu »).
 
-Un seul programme à la fois peut lire la clé ou dessiner sur les écrans. Pour revenir aux anciens affichages :
-`sudo systemctl disable --now gps-display`, puis décommenter les lignes « Ecran » avec `crontab -e` et redémarrer.
+Un seul programme à la fois peut lire la clé ou dessiner sur les écrans. Démarrer `gps-display` arrête les affichages
+habituels (services `lcd-display` et `oled-display`, hors de ce dépôt), et inversement. Pour que le choix tienne aussi
+au redémarrage du Pi :
+
+```bash
+# Passer à l'affichage GPS
+sudo systemctl disable --now lcd-display oled-display && sudo systemctl enable --now gps-display
+
+# Revenir aux affichages habituels
+sudo systemctl disable --now gps-display && sudo systemctl enable --now lcd-display oled-display
+```
 
 ## Licence
 
