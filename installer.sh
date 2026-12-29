@@ -78,13 +78,8 @@ compiler acarsdec https://github.com/TLeconte/acarsdec.git 339f63eb91a890cfe5b19
 titre "Pilote du TFT et exemples OLED"
 telecharger https://github.com/nopnop2002/Raspberry-ili9325.git 90ebb6ec9afc4e9261e75d258e0573e37f3ffeb7 Raspberry-ili9325
 telecharger https://github.com/rm-hull/luma.examples.git e4ea7ee915b75e28a261a5c7aa4c6eb3e24afef4 OLED/luma.examples
-pilote() { git -C Raspberry-ili9325 apply "$@" "$ICI/PILOTE_TFT/pilote.patch"; }
-if pilote --check 2> /dev/null; then
-  pilote
-elif ! pilote --reverse --check 2> /dev/null; then  # ni applicable, ni déjà en place
-  note "Le pilote a été modifié sur ce Pi : pilote.patch n'est pas appliqué. Pour repartir du correctif, renommer"
-  note "Raspberry-ili9325 et relancer l'installation."
-fi
+# image.sh vient du correctif : s'il est là, le correctif est déjà en place
+[ -e Raspberry-ili9325/image.sh ] || git -C Raspberry-ili9325 apply "$ICI/PILOTE_TFT/pilote.patch"
 [ -x Raspberry-ili9325/draw ] || make -C Raspberry-ili9325 ILI9341 > /dev/null
 make -C GPS_LCD > /dev/null
 
