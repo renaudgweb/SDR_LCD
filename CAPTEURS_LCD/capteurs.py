@@ -2,7 +2,7 @@
 """Capteurs sans fil 433 MHz : une tuile par capteur sur le TFT ILI9341, le dernier reçu sur l'OLED SH1106.
 
 Thermomètres, stations météo, détecteurs… sont décodés par rtl_433 (clé RTL-SDR). Le pilote des écrans est celui
-de ../GPS_LCD, le lancement du décodeur celui de ../MESSAGES_LCD. Noms et réglages sont dans config.ini.
+de ../GPS_LCD, le lancement du décodeur celui de ../COMMUN. Noms et réglages sont dans config.ini.
 """
 import configparser
 import json
@@ -14,7 +14,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parent / "GPS_LCD"), str(HERE.parent / "MESSAGES_LCD")]
+sys.path[:0] = [str(HERE.parent / "GPS_LCD"), str(HERE.parent / "COMMUN")]
 import ui
 from messages import RETRY, START, Decoder, clean, wrap
 

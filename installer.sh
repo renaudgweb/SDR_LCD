@@ -102,6 +102,16 @@ for groupe in gpio spi dialout plugdev video; do
 done
 
 titre "Réglages et services"
+# MESSAGES_LCD a été séparé en ACARS_LCD et APRS_LCD : ses réglages sont repris ici, son service est remplacé plus bas
+ancien() { [ ! -e MESSAGES_LCD/config.ini ] || sed -nE "s/^$1 *[=:] *([0-9A-Za-z., -]*).*/\1/p" MESSAGES_LCD/config.ini; }
+if [ -e MESSAGES_LCD/config.ini ]; then
+  for mode in acars aprs; do
+    dossier=${mode^^}_LCD
+    [ -e "$dossier/config.ini" ] || sed -E -e "s/^(frequences?) = .*/\1 = $(ancien $mode)/" -e "s/^gain = .*/gain = $(ancien gain)/" \
+      -e "s/^correction = .*/correction = $(ancien correction)/" "$dossier/config.exemple.ini" > "$dossier/config.ini"
+  done
+  echo "Réglages de MESSAGES_LCD repris dans ACARS_LCD et APRS_LCD : le dossier MESSAGES_LCD peut être supprimé."
+fi
 for exemple in *_LCD/config.exemple.ini; do
   [ -e "${exemple%.exemple.ini}.ini" ] || cp "$exemple" "${exemple%.exemple.ini}.ini"
 done
@@ -113,6 +123,18 @@ sudo systemctl daemon-reload
 for service in */*-display.service; do
   sudo systemctl try-restart "$(basename "$service")"  # seulement s'il tourne
 done
+
+if [ -e $SERVICES/messages-display.service ]; then
+  nouveau=acars-display
+  [[ $(ancien ecoute) != [Aa][Pp]* ]] || nouveau=aprs-display  # celui qui était écouté en premier
+  etat=$(systemctl is-active messages-display || true)
+  [ "$(systemctl is-enabled messages-display || true)" != enabled ] || sudo systemctl enable -q $nouveau
+  sudo systemctl disable -q --now messages-display
+  [[ $etat != activ* ]] || sudo systemctl start $nouveau  # active, ou activating s'il était en train de redémarrer
+  sudo rm $SERVICES/messages-display.service
+  sudo systemctl daemon-reload
+  echo "messages-display est remplacé par acars-display et aprs-display."
+fi
 
 titre "Terminé"
 [ $REDEMARRER = 0 ] || note "Redémarrer le Pi : sudo reboot"

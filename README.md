@@ -7,15 +7,19 @@ et une clé RTL-SDR. Développé et testé sur un Raspberry Pi 3 sous Debian 13 
 |---|---|---|
 | [RADAR_LCD](RADAR_LCD) | Radar d'avions (1090 MHz), carte et espaces aériens | `radar-display` |
 | [SPECTRE_LCD](SPECTRE_LCD) | Spectre radio et cascade, de 24 à 1766 MHz | `spectre-display` |
-| [MESSAGES_LCD](MESSAGES_LCD) | Messages ACARS (avions) et APRS (radioamateurs) | `messages-display` |
+| [ACARS_LCD](ACARS_LCD) | Messages ACARS des avions (131 MHz) | `acars-display` |
+| [APRS_LCD](APRS_LCD) | Messages APRS des radioamateurs (144,8 MHz) | `aprs-display` |
 | [CAPTEURS_LCD](CAPTEURS_LCD) | Capteurs sans fil 433 MHz : thermomètres, météo, détecteurs | `capteurs-display` |
 | [GPS_LCD](GPS_LCD) | Vitesse, cap, altitude et position d'une clé GPS u-blox 8 | `gps-display` |
 | [PILOTE_TFT](PILOTE_TFT) | État du Pi sur le TFT, et correctif du pilote | `lcd-display` |
 | [OLED](OLED) | Histogramme système sur l'OLED | `oled-display` |
 
+[COMMUN](COMMUN) contient le code partagé par ACARS_LCD, APRS_LCD et CAPTEURS_LCD.
+
 ![Radar](RADAR_LCD/maquette.png)
 ![Spectre](SPECTRE_LCD/maquette.png)
-![Messages](MESSAGES_LCD/maquette.png)
+![ACARS](ACARS_LCD/maquette.png)
+![APRS](APRS_LCD/maquette.png)
 ![Capteurs](CAPTEURS_LCD/maquette.png)
 ![GPS](GPS_LCD/maquette.png)
 

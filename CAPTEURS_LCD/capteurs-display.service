@@ -1,8 +1,8 @@
 [Unit]
 Description=Capteurs sans fil 433 MHz (TFT ILI9341 et OLED SH1106)
 # Un seul programme à la fois peut dessiner sur les écrans ; After : l'autre a fini avant que celui-ci commence
-Conflicts=lcd-display.service oled-display.service gps-display.service radar-display.service spectre-display.service messages-display.service
-After=lcd-display.service oled-display.service gps-display.service radar-display.service spectre-display.service messages-display.service
+Conflicts=lcd-display.service oled-display.service gps-display.service radar-display.service spectre-display.service acars-display.service aprs-display.service
+After=lcd-display.service oled-display.service gps-display.service radar-display.service spectre-display.service acars-display.service aprs-display.service
 StartLimitIntervalSec=0
 
 [Service]
