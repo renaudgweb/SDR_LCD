@@ -1,7 +1,8 @@
 [Unit]
-Description=Écran LCD ILI9341 : images de démarrage, puis état du Pi toutes les 5 min
-# Un seul programme à la fois peut dessiner sur les écrans
+Description=Écran LCD ILI9341 : images de démarrage, puis état du Pi
+# Un seul programme à la fois peut dessiner sur les écrans ; After : l'autre a fini avant que celui-ci commence
 Conflicts=gps-display.service
+After=gps-display.service
 
 [Service]
 User=rengweb

@@ -16,6 +16,7 @@ et une clé RTL-SDR. Développé et testé sur un Raspberry Pi 3 sous Debian 13 
 
 [COMMUN](COMMUN) contient le code partagé par ACARS_LCD, APRS_LCD et CAPTEURS_LCD.
 
+![État du Pi](PILOTE_TFT/maquette.png)
 ![Radar](RADAR_LCD/maquette.png)
 ![Spectre](SPECTRE_LCD/maquette.png)
 ![ACARS](ACARS_LCD/maquette.png)
