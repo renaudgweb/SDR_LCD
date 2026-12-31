@@ -81,9 +81,8 @@ git -C "$dossier" pull -q --ff-only || note "dump1090 n'a pas pu être mis à jo
 make -C "$dossier" > /dev/null
 sudo install -m 755 "$dossier/dump1090" /usr/local/bin/
 
-titre "Pilote du TFT et exemples OLED"
+titre "Pilote du TFT"
 telecharger https://github.com/nopnop2002/Raspberry-ili9325.git 90ebb6ec9afc4e9261e75d258e0573e37f3ffeb7 Raspberry-ili9325
-telecharger https://github.com/rm-hull/luma.examples.git e4ea7ee915b75e28a261a5c7aa4c6eb3e24afef4 OLED/luma.examples
 # image.sh vient du correctif : s'il est là, le correctif est déjà en place
 [ -e Raspberry-ili9325/image.sh ] || git -C Raspberry-ili9325 apply "$ICI/PILOTE_TFT/pilote.patch"
 [ -x Raspberry-ili9325/draw ] || make -C Raspberry-ili9325 ILI9341 > /dev/null
@@ -143,5 +142,6 @@ if [ -e $SERVICES/messages-display.service ]; then
 fi
 
 titre "Terminé"
+[ ! -d OLED/luma.examples ] || echo "L'OLED n'utilise plus les exemples luma : le dossier OLED/luma.examples peut être supprimé."
 [ $REDEMARRER = 0 ] || note "Redémarrer le Pi : sudo reboot"
 grep -qE '^position *= *[^ ]' RADAR_LCD/config.ini || echo "Sans clé GPS, indiquer la position du radar dans RADAR_LCD/config.ini."

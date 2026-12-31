@@ -1,12 +1,12 @@
 [Unit]
-Description=Écran OLED SH1106 : histogramme système
+Description=Écran OLED SH1106 : charge, température et RAM du Pi
 # Un seul programme à la fois peut dessiner sur les écrans
 Conflicts=gps-display.service
 
 [Service]
 User=rengweb
-WorkingDirectory=/home/rengweb/Documents/SDR_LCD/OLED/luma.examples/examples
-ExecStart=/usr/bin/python3 sys_histogram.py -i spi -d sh1106
+WorkingDirectory=/home/rengweb/Documents/SDR_LCD/OLED
+ExecStart=/usr/bin/python3 -u systeme.py
 # SIGINT plutôt que SIGTERM : luma efface l'écran à l'arrêt
 KillSignal=SIGINT
 Restart=always

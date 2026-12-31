@@ -12,11 +12,12 @@ et une clé RTL-SDR. Développé et testé sur un Raspberry Pi 3 sous Debian 13 
 | [CAPTEURS_LCD](CAPTEURS_LCD) | Capteurs sans fil 433 MHz : thermomètres, météo, détecteurs | `capteurs-display` |
 | [GPS_LCD](GPS_LCD) | Vitesse, cap, altitude et position d'une clé GPS u-blox 8 | `gps-display` |
 | [PILOTE_TFT](PILOTE_TFT) | État du Pi sur le TFT, et correctif du pilote | `lcd-display` |
-| [OLED](OLED) | Histogramme système sur l'OLED | `oled-display` |
+| [OLED](OLED) | Charge, température, RAM et durée de fonctionnement du Pi sur l'OLED | `oled-display` |
 
 [COMMUN](COMMUN) contient le code partagé par ACARS_LCD, APRS_LCD et CAPTEURS_LCD.
 
 ![État du Pi](PILOTE_TFT/maquette.png)
+![Système](OLED/maquette.png)
 ![Radar](RADAR_LCD/maquette.png)
 ![Spectre](SPECTRE_LCD/maquette.png)
 ![ACARS](ACARS_LCD/maquette.png)
@@ -37,7 +38,7 @@ sudo reboot
 
 [installer.sh](installer.sh) installe les paquets, wiringPi, les décodeurs radio, le pilote du TFT et les services, active le
 SPI et réserve la clé RTL-SDR. Au démarrage, le Pi affiche son
-état sur le TFT (`lcd-display`) et l'histogramme système sur l'OLED (`oled-display`).
+état sur le TFT (`lcd-display`), sa charge et sa température sur l'OLED (`oled-display`).
 
 À compléter à la main, car rien de personnel n'est dans le dépôt :
 
