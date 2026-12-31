@@ -13,8 +13,9 @@ import fond
 from radar import Radar, offset, parse
 
 
-def raw(hex_, flight="", lat=0, lon=0, alt=33000, track=54, speed=465, climb=None):
-    return dict(hex=hex_, flight=flight, lat=lat, lon=lon, altitude=alt, track=track, speed=speed, squawk=None, vert_rate=climb)
+def raw(hex_, flight="", lat=None, lon=None, alt=33000, track=54, speed=465, climb=None, seen=0):
+    return dict(hex=hex_, flight=flight, lat=lat, lon=lon, altitude=alt, track=track, speed=speed, squawk=None,
+                vert_rate=climb, seen=seen)
 
 
 # Lyon -> Marseille : 277 km au sud
@@ -24,15 +25,13 @@ assert abs(math.hypot(x, y) - 277) < 4 and y < 0 < x, (x, y)
 home = (43.7, 5.0)
 sky = [raw("4ca8d6", "RYR3614 ", 43.906, 4.970, 36000), raw("3c7983", "CFG7FH  ", alt=38000),
        raw("4864ec", "", 43.78, 5.6, 21000, 354, climb=1500), raw("4b1620", "EDW23BD ", 43.3, 4.4, 5000, 200, 210, -900),
-       raw("406752", "EZY31YX ", 44.2, 4.3, 35000, 0, 0)]
+       raw("406752", "EZY31YX ", 44.2, 4.3, 35000, 0, 0, seen=40)]
 r = Radar(home)
 r.state = "on"
-for step in range(30):  # RYR3614 avance de 1,1 km par pas ; EZY31YX, la dernière, ne donne plus rien
+for step in range(30):  # RYR3614 avance de 1,1 km par pas
     sky[0]["lat"] = 43.906 + step * 0.01
-    for p in sky[:-1]:
-        p["speed"] ^= 1
-    r.update(parse(sky), step)
-    assert [p["name"] for p in r.planes if p["old"]] == ["EZY31YX"] * (step > radar.OLD), step
+    r.update(parse(sky))
+assert [p["name"] for p in r.planes if p["old"]] == ["EZY31YX"]
 assert [p["dist"] for p in r.planes] == sorted(p["dist"] for p in r.planes)
 assert r.planes[-1]["name"] == "CFG7FH" and r.planes[-1]["pos"] is None       # sans position : en dernier
 assert r.range == 100 and len(r.trails["4ca8d6"]) == 30, (r.range, len(r.trails["4ca8d6"]))
@@ -41,19 +40,19 @@ shots = [(radar.tft(r), radar.oled(r))]
 
 guess = Radar()                                                               # position inconnue : centre estimé
 guess.state = "on"
-guess.update(parse([raw("a", "AFR12AB", 43.9, 4.9), raw("b", "SWR262C", 43.7, 5.1)]), 0)
+guess.update(parse([raw("a", "AFR12AB", 43.9, 4.9), raw("b", "SWR262C", 43.7, 5.1)]))
 assert guess.home == (43.8, 5.0) and not guess.exact and guess.range == 25, (guess.home, guess.range)
 shots.append((radar.tft(guess), radar.oled(guess)))
-guess.update([], 1)
+guess.update([])
 assert not guess.trails and guess.home == (43.8, 5.0)                         # avions partis, centre conservé
 far = Radar(home)
 far.state = "on"
-far.update(parse([raw("c", "LOIN", 51.0, 5.0)]), 0)                           # au-delà de 400 km : hors carte
+far.update(parse([raw("c", "LOIN", 51.0, 5.0)]))                              # au-delà de 400 km : hors carte
 assert far.range == 400
 radar.tft(far)
 blank, off = Radar(), Radar()
 blank.state = "wait"
-blank.update(parse([raw("d", "TVF1")]), 0)                                    # aucun centre possible
+blank.update(parse([raw("d", "TVF1")]))                                       # aucun centre possible
 for s in (blank, off):
     shots.append((radar.tft(s), radar.oled(s)))
 

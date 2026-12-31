@@ -31,7 +31,7 @@ SOURCES = Path.home() / "Documents/SDR/dump1090"  # dump1090 lit gmap.html et op
 KEYS = {"2832", "2838"}  # identifiants USB des clés RTL-SDR
 RETRY = 5                # s entre deux lancements de dump1090
 RANGES = (25, 50, 100, 200, 400)  # km : la plus petite portée qui contient tous les avions
-OLD = 15                 # s sans changement avant de griser un avion
+OLD = 15                 # s sans message avant de griser un avion
 
 CX, CY, R = 120, 120, 112
 CITIES = (  # par priorité d'étiquetage
@@ -50,7 +50,8 @@ def parse(planes):
     return [dict(hex=p["hex"], name=p["flight"].strip() or p["hex"].upper(),
                  pos=(p["lat"], p["lon"]) if p["lat"] else None,
                  alt=round(p["altitude"] * 0.3048) or None, speed=round(p["speed"] * 1.852) or None,
-                 track=p["track"] if p["speed"] else None, climb=p["vert_rate"] or 0)
+                 track=p["track"] if p["speed"] else None, climb=p["vert_rate"] or 0,
+                 old=p["seen"] > OLD)
             for p in planes]
 
 
@@ -65,16 +66,9 @@ class Radar:
         self.home, self.exact = home, home is not None
         self.sum, self.count = [0.0, 0.0], 0
         self.trails, self.planes, self.state = {}, [], "off"
-        self.heard = {}  # hex -> (données, heure de leur dernier changement)
 
-    def update(self, planes, now):
+    def update(self, planes):
         self.planes = planes
-        heard = {}
-        for p in planes:  # dump1090 ne dit pas depuis quand il n'entend plus un avion : ses données ne changent plus
-            before, since = self.heard.get(p["hex"], (None, now))
-            heard[p["hex"]] = (dict(p), since if p == before else now)
-            p["old"] = now - heard[p["hex"]][1] > OLD
-        self.heard = heard
         for p in planes:
             if p["pos"]:
                 trail = self.trails.setdefault(p["hex"], deque(maxlen=60))
@@ -282,7 +276,7 @@ def main():
                 radar.state = "wait"
         else:
             radar.state = "off"
-        radar.update(planes, now)
+        radar.update(planes)
         screen.show(tft(radar, fond))
         small.display(oled(radar))
 
