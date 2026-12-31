@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""État du Pi sur le TFT ILI9341 : nom, adresse Wi-Fi, température et programmes surveillés.
+"""État du Pi sur le TFT ILI9341 : réseau Wi-Fi, nom, adresse, température et programmes surveillés.
 
 Lancé par etat.sh après les images de démarrage. Le pilote de l'écran est celui de ../GPS_LCD.
 """
@@ -23,15 +23,26 @@ PROGRAMS = (("Cat Monitor", r"monitor\.py"), ("Cat TelegramBot", r"bot\.py"))  #
 ZONES = ((0, 0, 320, 31), (0, 31, 320, 82), (0, 82, 320, 158), (0, 158, 113, 240), (113, 158, 320, 240))
 
 
+def network():
+    """Nom du réseau Wi-Fi connecté, None s'il est inconnu."""
+    try:
+        out = subprocess.run(["nmcli", "-t", "-e", "no", "-f", "IN-USE,SSID", "device", "wifi", "list", "ifname", "wlan0",
+                              "--rescan", "no"], capture_output=True, text=True).stdout
+    except OSError:  # pas de NetworkManager
+        return None
+    return next((line[2:] for line in out.splitlines() if line.startswith("*:")), None) or None
+
+
 def view():
     """Ce qui s'affiche : si deux vues sont égales, il n'y a rien à redessiner."""
     try:
         temp = round(int(Path("/sys/class/thermal/thermal_zone0/temp").read_text()) / 1000)
     except OSError:  # le capteur refuse parfois une lecture
         temp = None
+    ip = next((a.address for a in psutil.net_if_addrs().get("wlan0", ()) if a.family == socket.AF_INET), None)
     return dict(
         host=socket.gethostname(), date=time.strftime("%d/%m/%Y"), time=time.strftime("%H:%M"), temp=temp,
-        ip=next((a.address for a in psutil.net_if_addrs().get("wlan0", ()) if a.family == socket.AF_INET), None),
+        ip=ip, ssid=network() if ip else None,
         pids=[subprocess.run(["pgrep", "-f", p], capture_output=True, text=True).stdout.split() for _, p in PROGRAMS])
 
 
@@ -45,7 +56,13 @@ def tft(v):
     d = ImageDraw.Draw(im)
     color = ui.GREEN if v["ip"] else ui.RED
     d.ellipse((10, 10, 20, 20), fill=color)
-    d.text((27, 15), "WI-FI" if v["ip"] else "WI-FI DÉCONNECTÉ", font=ui.TITLE, fill=color, anchor="lm")
+    title = (v["ssid"] or "WI-FI") if v["ip"] else "WI-FI DÉCONNECTÉ"
+    font = fit(title, 158, ui.TITLE, ui.LABEL)
+    if font.getlength(title) > 158:  # jusqu'à 32 caractères : la fin est coupée avant la date
+        while font.getlength(title + "…") > 158:
+            title = title[:-1]
+        title += "…"
+    d.text((27, 15), title, font=font, fill=color, anchor="lm")
     d.text((262, 15), v["date"], font=ui.DATE, fill=ui.DIM, anchor="rm")
     d.text((310, 15), v["time"], font=ui.TITLE, fill=ui.FG, anchor="rm")
     d.line((0, 30, 320, 30), fill=ui.LINE)
