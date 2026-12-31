@@ -54,26 +54,32 @@ telecharger() {
   mv "$3.tmp" "$3"
 }
 
-# programme attendu, dépôt, version testée, options de cmake ou de make
+# programme attendu, dépôt, version testée, options de cmake
 compiler() {
   local dossier=$SOURCES/$(basename "$2" .git)
   command -v "$1" > /dev/null && { echo "$1 : déjà installé"; return; }
   titre "$1 (compilation, quelques minutes)"
   telecharger "$2" "$3" "$dossier"
-  if [ -f "$dossier/CMakeLists.txt" ]; then
-    cmake -S "$dossier" -B "$dossier/build" "${@:4}" > /dev/null
-    cmake --build "$dossier/build" -j 2 > /dev/null
-    sudo cmake --install "$dossier/build" > /dev/null
-  else
-    make -C "$dossier" -j 2 "${@:4}" > /dev/null
-    sudo install -m 755 "$dossier/$1" /usr/local/bin/
-  fi
+  cmake -S "$dossier" -B "$dossier/build" "${@:4}" > /dev/null
+  cmake --build "$dossier/build" -j 2 > /dev/null
+  sudo cmake --install "$dossier/build" > /dev/null
 }
 
 titre "Décodeurs absents de Debian"
 mkdir -p "$SOURCES"
-compiler dump1090 https://github.com/MalcolmRobb/dump1090.git bff92c4ad772a0a8d433f788d39dae97e00e4dbe EXTRACFLAGS=-fcommon
 compiler acarsdec https://github.com/TLeconte/acarsdec.git 339f63eb91a890cfe5b199ad70814cfe86702d1e -Drtl=ON
+
+titre "dump1090"
+# le fork renaudgweb/dump1090 remplace la version de MalcolmRobb, puis suit sa branche master
+dossier=$SOURCES/dump1090
+if [ -d "$dossier" ] && ! git -C "$dossier" remote get-url origin 2> /dev/null | grep -q renaudgweb/dump1090; then
+  mv "$dossier" "$dossier.ancien"
+  echo "L'ancien dump1090 est remplacé : le dossier $dossier.ancien peut être supprimé."
+fi
+telecharger https://github.com/renaudgweb/dump1090.git master "$dossier"
+git -C "$dossier" pull -q --ff-only || note "dump1090 n'a pas pu être mis à jour : la version présente est gardée."
+make -C "$dossier" > /dev/null
+sudo install -m 755 "$dossier/dump1090" /usr/local/bin/
 
 titre "Pilote du TFT et exemples OLED"
 telecharger https://github.com/nopnop2002/Raspberry-ili9325.git 90ebb6ec9afc4e9261e75d258e0573e37f3ffeb7 Raspberry-ili9325

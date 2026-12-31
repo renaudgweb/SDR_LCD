@@ -49,7 +49,7 @@ rester désactivés. L'OLED est sur le SPI 0, avec le brochage par défaut de lu
 
 Décodeurs utilisés : [librtlsdr](https://github.com/steve-m/librtlsdr) (spectre et `rtl_fm`),
 [multimon-ng](https://github.com/EliasOenal/multimon-ng) (APRS) et [rtl_433](https://github.com/merbanan/rtl_433) (capteurs)
-viennent de Debian ; [dump1090](https://github.com/MalcolmRobb/dump1090) (radar) et
+viennent de Debian ; [dump1090](https://github.com/renaudgweb/dump1090) (radar) et
 [acarsdec](https://github.com/TLeconte/acarsdec) (ACARS) sont compilés.
 
 ## Modifier depuis un autre ordinateur
@@ -60,8 +60,8 @@ Modifier, commiter et envoyer depuis l'ordinateur, puis sur le Pi :
 cd ~/Documents/SDR_LCD && git pull && ./installer.sh
 ```
 
-L'installation garde ce qui est déjà en place et relance l'affichage en cours. Les réglages (`config.ini`) sont propres à
-chaque Pi : git ne les suit pas, et `config.exemple.ini` sert de modèle.
+L'installation garde ce qui est déjà en place, met à jour dump1090 et relance l'affichage en cours. Les réglages
+(`config.ini`) sont propres à chaque Pi : git ne les suit pas, et `config.exemple.ini` sert de modèle.
 
 ## Utilisation
 
@@ -74,6 +74,11 @@ journalctl -u radar-display -f               # journal
 # choisir le radar au démarrage du Pi, à la place des deux affichages habituels
 sudo systemctl disable lcd-display oled-display && sudo systemctl enable radar-display
 ```
+
+Pendant que le radar tourne, sa page web s'ouvre aussi depuis un autre ordinateur du réseau local :
+`http://<adresse du Pi>:8080`. Pour sa carte openAIP, mettre la clé d'API dans
+`~/Documents/SDR/dump1090/openaip.txt`.
+dump1090 ouvre les ports 8080 et 30001 à 30003 sans mot de passe : ne pas les exposer à Internet.
 
 Les réglages sont dans le `config.ini` de chaque dossier. Après une modification, `sudo systemctl restart` suivi du
 service. Chaque dossier a son test sans matériel, par exemple `cd RADAR_LCD && python3 test_radar.py`.

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Radar d'avions : carte sur le TFT ILI9341, avion le plus proche sur l'OLED SH1106.
 
-Les avions viennent de dump1090 (clé RTL-SDR, 1090 MHz), lancé et relancé d'ici. Le pilote des écrans
+Les avions viennent de dump1090 (clé RTL-SDR, 1090 MHz), lancé et relancé d'ici ; sa page web est ouverte au réseau
+local, sur le port 8080. C'est le fork renaudgweb/dump1090, installé par ../installer.sh. Le pilote des écrans
 et la lecture du GPS sont ceux de ../GPS_LCD. Le centre du radar est, dans l'ordre : le GPS s'il est branché,
 la position de config.ini, la dernière position du GPS (position.txt), sinon une estimation d'après les avions reçus.
 Le fond de carte et les espaces aériens se choisissent dans config.ini.
@@ -25,11 +26,12 @@ from fond import Fond, mercator, pixel
 
 POSITION = HERE / "position.txt"
 URL = "http://127.0.0.1:8080/data.json"
-DUMP1090 = ["dump1090", "--net", "--net-bind-address", "127.0.0.1", "--quiet"]
+DUMP1090 = ["dump1090", "--interactive", "--net", "--interactive-ttl", "300"]  # s avant d'oublier un avion perdu
+SOURCES = Path.home() / "Documents/SDR/dump1090"  # dump1090 lit gmap.html et openaip.txt dans le dossier courant
 KEYS = {"2832", "2838"}  # identifiants USB des clés RTL-SDR
 RETRY = 5                # s entre deux lancements de dump1090
 RANGES = (25, 50, 100, 200, 400)  # km : la plus petite portée qui contient tous les avions
-OLD = 15                 # s sans message avant de griser un avion
+OLD = 15                 # s sans changement avant de griser un avion
 
 CX, CY, R = 120, 120, 112
 CITIES = (  # par priorité d'étiquetage
@@ -44,10 +46,11 @@ CITIES = (  # par priorité d'étiquetage
 
 def parse(planes):
     """data.json de dump1090 -> unités métriques, None pour ce qui n'est pas encore reçu."""
+    # vitesse et cap arrivent dans le même message : sans vitesse, le cap 0 veut dire inconnu
     return [dict(hex=p["hex"], name=p["flight"].strip() or p["hex"].upper(),
-                 pos=(p["lat"], p["lon"]) if p["validposition"] else None,
+                 pos=(p["lat"], p["lon"]) if p["lat"] else None,
                  alt=round(p["altitude"] * 0.3048) or None, speed=round(p["speed"] * 1.852) or None,
-                 track=p["track"] if p["validtrack"] else None, climb=p["vert_rate"], old=p["seen"] > OLD)
+                 track=p["track"] if p["speed"] else None, climb=p["vert_rate"] or 0)
             for p in planes]
 
 
@@ -62,9 +65,16 @@ class Radar:
         self.home, self.exact = home, home is not None
         self.sum, self.count = [0.0, 0.0], 0
         self.trails, self.planes, self.state = {}, [], "off"
+        self.heard = {}  # hex -> (données, heure de leur dernier changement)
 
-    def update(self, planes):
+    def update(self, planes, now):
         self.planes = planes
+        heard = {}
+        for p in planes:  # dump1090 ne dit pas depuis quand il n'entend plus un avion : ses données ne changent plus
+            before, since = self.heard.get(p["hex"], (None, now))
+            heard[p["hex"]] = (dict(p), since if p == before else now)
+            p["old"] = now - heard[p["hex"]][1] > OLD
+        self.heard = heard
         for p in planes:
             if p["pos"]:
                 trail = self.trails.setdefault(p["hex"], deque(maxlen=60))
@@ -262,7 +272,7 @@ def main():
             proc = None
         if proc is None and present and now >= retry_at:
             retry_at = now + RETRY
-            proc = subprocess.Popen(DUMP1090, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            proc = subprocess.Popen(DUMP1090, cwd=SOURCES, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         planes = []
         if proc:
             try:
@@ -272,7 +282,7 @@ def main():
                 radar.state = "wait"
         else:
             radar.state = "off"
-        radar.update(planes)
+        radar.update(planes, now)
         screen.show(tft(radar, fond))
         small.display(oled(radar))
 
