@@ -68,6 +68,18 @@ L'installation garde ce qui est déjà en place, met à jour dump1090 et relance
 
 Un seul programme à la fois peut dessiner sur les écrans et utiliser la clé SDR : démarrer un affichage arrête les autres.
 
+[ecrans.sh](ecrans.sh) permet de choisir l'affichage et d'en changer sans redémarrer. Quand il s'arrête (`stop`, Ctrl+C,
+connexion coupée), `lcd-display` et `oled-display` reprennent les écrans et sont réactivés au démarrage du Pi.
+
+```bash
+./ecrans.sh            # menu
+./ecrans.sh radar      # afficher le radar, puis ouvrir le menu
+./ecrans.sh etat       # état de tous les affichages
+./ecrans.sh stop       # tout remettre en place, même depuis un autre terminal
+```
+
+Sans passer par lui :
+
 ```bash
 sudo systemctl start radar-display           # afficher maintenant
 journalctl -u radar-display -f               # journal
